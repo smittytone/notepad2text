@@ -1,6 +1,6 @@
 ## Release Notes
 
-- 1.2 *Unreleased*
+- 1.2 *27 October 2025*
     - Add optional Markdown output.
 - 1.1 *25 January 2025*
     - Fix to build under Linux/macOS.
