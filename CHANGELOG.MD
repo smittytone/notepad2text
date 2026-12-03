@@ -1,5 +1,11 @@
 ## Release Notes
 
+- 2.0.0 *Unreleased*
+    - New version, rewritten in Swift.
+    - Now supports conversion from text or Markdown to NC100 Protext.
+    - Removes RTF support (still available in the 1.x code).
+    - Markdown output now fully spec. compliant.
+    - Output to file is now the default (use `--stdout` to send text output to the terminal).
 - 1.2 *27 October 2025*
     - Add optional Markdown output.
 - 1.1 *25 January 2025*
