@@ -316,19 +316,24 @@ struct Notepad2Text {
                     Stdio.reportWarning(errorMessage)
                 }
             case .success(let processedText):
-                // Output to a file: generate the name and extension...
-                var outFilePath = (sourceFilePath as NSString).deletingPathExtension
-                outFilePath += settings.returnMarkdown ? ".markdown" : ".text"
-                if FileManager.default.fileExists(atPath: outFilePath) && !settings.forceWrite {
-                    fileExists(outFilePath, settings.haltOnFirstError)
-                    return
-                }
+                if settings.outputAsFile {
+                    // Output to a file: generate the name and extension...
+                    var outFilePath = (sourceFilePath as NSString).deletingPathExtension
+                    outFilePath += settings.returnMarkdown ? ".markdown" : ".text"
+                    if FileManager.default.fileExists(atPath: outFilePath) && !settings.forceWrite {
+                        fileExists(outFilePath, settings.haltOnFirstError)
+                        return
+                    }
 
-                do {
-                    try processedText.write(toFile: outFilePath, atomically: true, encoding: .utf8)
-                    Stdio.report("File \(sourceFilePath) converted to \(outFilePath)")
-                } catch {
-                    Stdio.reportWarning("File \(outFilePath) could not be written: writing to stdout instead:")
+                    do {
+                        try processedText.write(toFile: outFilePath, atomically: true, encoding: .utf8)
+                        Stdio.report("File \(sourceFilePath) converted to \(outFilePath)")
+                    } catch {
+                        Stdio.reportWarning("File \(outFilePath) could not be written: writing to stdout instead:")
+                        Stdio.output(processedText)
+                    }
+                } else {
+                    // Output to STDOUT, e.g. for piping
                     Stdio.output(processedText)
                 }
         }
