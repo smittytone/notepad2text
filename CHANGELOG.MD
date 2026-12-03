@@ -3,6 +3,7 @@
 - 2.0.0 *Unreleased*
     - New version, rewritten in Swift.
     - Now supports conversion from text or Markdown to NC100 Protext.
+    - Now converts the full NC100 character set to Unicode.
     - Removes RTF support (still available in the 1.x code).
     - Markdown output now fully spec. compliant.
     - Output to file is now the default (use `--stdout` to send text output to the terminal).
