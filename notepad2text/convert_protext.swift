@@ -146,7 +146,14 @@ public struct NC100 {
                  PROTEXT.FORMATS.UNDERLINE,
                  PROTEXT.FORMATS.SUBSCRIPT,
                  PROTEXT.FORMATS.SUPERSCRIPT,
-                 PROTEXT.FORMATS.SOFT_SPACE:
+                 PROTEXT.FORMATS.CONDENSED,
+                 PROTEXT.FORMATS.SOFT_SPACE,
+                 PROTEXT.FORMATS.NON_BREAK_SPACE,
+                 PROTEXT.FORMATS.PICA,
+                 PROTEXT.FORMATS.ELITE,
+                 PROTEXT.FORMATS.PROPORTIONAL,
+                 PROTEXT.FORMATS.DOUBLE,
+                 PROTEXT.FORMATS.QUALITY:
                 // Known formats have no plain-text equivalent
                 return ""
             default:
@@ -207,10 +214,17 @@ public struct NC100 {
                         formats[PROTEXT.INDEX.ENLARGED] = 2
                 }
             // Unsupported formats and single-character escapes
-            case PROTEXT.FORMATS.SOFT_SPACE,
+            case PROTEXT.FORMATS.UNDERLINE,
                  PROTEXT.FORMATS.SUBSCRIPT,
                  PROTEXT.FORMATS.SUPERSCRIPT,
-                 PROTEXT.FORMATS.UNDERLINE:
+                 PROTEXT.FORMATS.CONDENSED,
+                 PROTEXT.FORMATS.SOFT_SPACE,
+                 PROTEXT.FORMATS.NON_BREAK_SPACE,
+                 PROTEXT.FORMATS.PICA,
+                 PROTEXT.FORMATS.ELITE,
+                 PROTEXT.FORMATS.PROPORTIONAL,
+                 PROTEXT.FORMATS.DOUBLE,
+                 PROTEXT.FORMATS.QUALITY:
                 return (true, "")
             case PROTEXT.FORMATS.CHAR_05:
                 return (true, outputSpecial(0x05))
