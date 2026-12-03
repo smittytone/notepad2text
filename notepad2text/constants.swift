@@ -60,15 +60,34 @@ public struct PROTEXT {
      */
     public struct FORMATS {
 
+        static let CHAR_1A: UInt8                   = 0x1A      // Proxy for Ascii code 0x1A
+        //                                          = 0x80-89     Internal only text markers not saved to disk
+        //                                          = 0x8B-8C     Internal only block markers not saved to disk
         static let SOFT_SPACE: UInt8                = 0x90
-        static let CHAR_05: UInt8                   = 0x9F
-        static let CHAR_1A: UInt8                   = 0x1A
+        static let NON_BREAK_SPACE: UInt8           = 0x91      // FROM Protext AMSDOS
+        //                                          = 0x92-9E      UNUSED?
+        static let CHAR_05: UInt8                   = 0x9F      // Proxy for Ascii code 0x05
+        //                                          = 0xA0-DF      UNUSED?
+        //                                          = 0xE0         Reset printer control code `@`
+        //                                          = 0xE1         User-definable printer style code
         static let BOLD: UInt8                      = 0xE2
+        static let CONDENSED: UInt8                 = 0xE3
+        static let DOUBLE: UInt8                    = 0xE4      // Double-strike printer style code
+        static let ELITE: UInt8                     = 0xE5      // Elite text printing style code
+        //                                          = 0xE6-E8      Font-change printer control codes
         static let ITALIC: UInt8                    = 0xE9
+        //                                          = 0xEA-EB      User-definable printer style codes
         static let ENLARGED: UInt8                  = 0xEC
+        //                                          = 0xED         User-definable printer style code
+        static let PICA: UInt8                      = 0xEE      // Pica (normal) printing style code
+        //                                          = 0xEF         User-definable printer style code
+        static let PROPORTIONAL: UInt8              = 0xF0      // Proportional text printing style code
+        static let QUALITY: UInt8                   = 0xF1      // Near-letter quality printing style code
+        //                                          = 0xF2         User-definable printer style code
         static let SUBSCRIPT: UInt8                 = 0xF3
         static let SUPERSCRIPT: UInt8               = 0xF4
         static let UNDERLINE: UInt8                 = 0xF5
+        //                                          = 0xF6-FF      User-definable printer style codes
     }
 
     /*
