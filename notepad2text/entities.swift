@@ -37,11 +37,11 @@ public typealias DataResult = Result<Data, ProcessError>
 public struct Settings {
 
     public var showInfo: Bool               = false                 // Logging on or off
-    public var haltOnFirstError: Bool       = false
+    public var haltOnFirstError: Bool       = false                 // RESERVED FOR FUTURE USE
     public var forceWrite: Bool             = false                 // Overwrite existing files
     public var returnMarkdown: Bool         = false                 // If `true`, create Markdown from Word 3, not plain text
     public var reverseConversion: Bool      = false                 // Convert to Protext
-    public var outputAsFile: Bool           = true
+    public var outputAsFile: Bool           = true                  // Set to false with `--stdout`
     public var fixName: Bool                = false                 // Make output filename to Protext safe
     public var files: [String]              = []                    // List of paths of files to process
 
