@@ -30,19 +30,33 @@ import Foundation
 public struct PROTEXT {
 
     /*
-     Notepad ASCII operational codes
+     ASCII codes the Notepad reserves for operational use.
+     These are the gaps in the NC100's symbol insertion screen (hold SYMBOL and hit MENU).
+     That said. `0x05` is both code and symbol: if it is followed by `0x9F`, Protext treats
+     that is value `0x05` in its character set (see p.201 of the manual). However, other
+     characters with the other values listed below do not seem to have `0x05` escape
+     equivalents.
      */
     public struct CODES {
 
+        static let UNKNOWN_01: UInt8                = 0x00
         static let FORMAT: UInt8                    = 0x05      // This is essentially 'escape'
+        static let UNKNOWN_02: UInt8                = 0x07
+        static let UNKNOWN_03: UInt8                = 0x08
         static let TAB: UInt8                       = 0x09
+        static let LF: UInt8                        = 0x0A      // Not used alone, but always preceeded by `CR` (0x0D)
+        static let UNKNOWN_05: UInt8                = 0x0C
         static let CR: UInt8                        = 0x0D      // I'm not sure why the following need a prefix, but it's used
         static let END_OF_FILE: UInt8               = 0x1A
         static let END: UInt8                       = 0xFF
     }
 
     /*
-     Codes that follow the `FORMAT` code above
+     Codes that follow the `FORMAT` code above.
+     Most are format markers, but a couple (maybe more) are
+     escaped characters. The value of these doesn't appear to follow
+     any kind of logic: `0x05` (club) escapes to `0x9F,
+     but `0x1A` (right arrow) escapes to `0x1A`.
      */
     public struct FORMATS {
 
@@ -80,6 +94,9 @@ public struct PROTEXT {
         static let SUPERSCRIPT                      = 4
         static let ENLARGED                         = 5
     }
+
+    // This needs to match the number of members above
+    static let INDEX_COUNT                          = 6
 
     /* These are the NC100 characters outside of the standard ASCII bounds of 32-127, though
        value 127 is a special character so is included here.

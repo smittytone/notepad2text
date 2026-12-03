@@ -47,7 +47,7 @@ public struct NC100 {
         var index = 0
         var byte: UInt8 = 0
         var convertedText = ""
-        var formats: [UInt8] = [0, 0, 0, 0, 0, 0, 0, 0]
+        var formats: [UInt8] = Array(repeating: 0, count: PROTEXT.INDEX_COUNT)
         var emphasis = MarkdownEmphasis()
 
         // Add text to the output. For Markdown, first bring the emphasis markers up to date:
@@ -70,11 +70,11 @@ public struct NC100 {
                 case PROTEXT.CODES.FORMAT:
                     // Read the next byte to determine the kind
                     // of formatting to detect and apply
-                    byte = wordData[index]
+                    let postByte = wordData[index]
                     index += 1
                     if settings.returnMarkdown {
                         let atLineStart = convertedText.isEmpty || convertedText.hasSuffix("\n")
-                        let (result, formattingText) = convertFormatByte(byte, &formats, &emphasis, atLineStart)
+                        let (result, formattingText) = convertFormatByte(postByte, &formats, &emphasis, atLineStart)
                         if formattingText == "# " {
                             // Heading markers must precede any emphasis markers, so bypass `output()`
                             convertedText += formattingText
@@ -83,10 +83,10 @@ public struct NC100 {
                         }
 
                         if !result {
-                            Stdio.reportWarning("\(String(format: "Unknown code found (%02x) at %d, output may be corrupted.", arguments: [byte, index]))")
+                            Stdio.reportWarning("\(String(format: "Unknown code found (%02x) at %d", arguments: [postByte, index]))")
                         }
                     } else {
-                        output(convertSymbolByte(byte, index))
+                        output(convertSymbolByte(postByte, index))
                     }
                     continue
                 case PROTEXT.CODES.CR:
@@ -135,16 +135,24 @@ public struct NC100 {
      */
     private static func convertSymbolByte(_ symbolCode: UInt8, _ index: Int) -> String {
 
-        if symbolCode == PROTEXT.FORMATS.CHAR_05 {
-            return outputSpecial(0x05)
+        switch symbolCode {
+            case PROTEXT.FORMATS.CHAR_05:
+                return outputSpecial(0x05)
+            case PROTEXT.FORMATS.CHAR_1A:
+                return outputSpecial(0x1A)
+            case PROTEXT.FORMATS.BOLD,
+                 PROTEXT.FORMATS.ITALIC,
+                 PROTEXT.FORMATS.ENLARGED,
+                 PROTEXT.FORMATS.UNDERLINE,
+                 PROTEXT.FORMATS.SUBSCRIPT,
+                 PROTEXT.FORMATS.SUPERSCRIPT,
+                 PROTEXT.FORMATS.SOFT_SPACE:
+                // Known formats have no plain-text equivalent
+                return ""
+            default:
+                Stdio.reportWarning("\(String(format: "Unknown code found (%02x) at %d", arguments: [symbolCode, index]))")
+                return ""
         }
-
-        if symbolCode == PROTEXT.FORMATS.CHAR_1A {
-            return outputSpecial(0x1A)
-        }
-
-        Stdio.reportWarning("\(String(format: "Unknown code found (%02x) at %d, output may be corrupted.", arguments: [symbolCode, index]))")
-        return  ""
     }
 
 
@@ -199,8 +207,10 @@ public struct NC100 {
                         formats[PROTEXT.INDEX.ENLARGED] = 2
                 }
             // Unsupported formats and single-character escapes
-            case PROTEXT.FORMATS.UNDERLINE,
-                 PROTEXT.FORMATS.SOFT_SPACE:
+            case PROTEXT.FORMATS.SOFT_SPACE,
+                 PROTEXT.FORMATS.SUBSCRIPT,
+                 PROTEXT.FORMATS.SUPERSCRIPT,
+                 PROTEXT.FORMATS.UNDERLINE:
                 return (true, "")
             case PROTEXT.FORMATS.CHAR_05:
                 return (true, outputSpecial(0x05))
@@ -220,7 +230,7 @@ public struct NC100 {
      Bold is open or because Enlarged is open mid-line.
 
      - Parameters:
-        - formats:     The record of the state of open/closed paired tags.
+        - formats: The record of the state of open/closed paired tags.
 
      - Returns: `true` if the tag is Bold, otherwise `false`.
      */
