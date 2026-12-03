@@ -46,7 +46,6 @@ extension Notepad2Text {
                 -r | --reverse          Convert a plain text or Markdown file to an NC100 Protext file.
                 -c | --compatiblename   When converting to NC100 Protext, update the output filename
                                         to be NC100 compatible.
-                -s | --stop             Stop on first file that can't be converted. Default: false.
                 -f | --force            Overwrite an existing file. Default: false.
                 --stdout                Output generated plain text or Markdown (not .NPD) to stdout.
                 -h | --help             This help screen.
