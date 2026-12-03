@@ -43,8 +43,8 @@ extension Notepad2Text {
 
             \(String(.bold))OPTIONS\(String(.normal))
                 -m | --markdown         Convert to Markdown format. Default: plain text output.
-                -r | --reverse          Convert a plain text or Markdown file to a Psion Word file.
-                -c | --compatiblename   When converting to Protext, update the output .NPD filename
+                -r | --reverse          Convert a plain text or Markdown file to an NC100 Protext file.
+                -c | --compatiblename   When converting to NC100 Protext, update the output filename
                                         to be NC100 compatible.
                 -s | --stop             Stop on first file that can't be converted. Default: false.
                 -f | --force            Overwrite an existing file. Default: false.
@@ -52,7 +52,7 @@ extension Notepad2Text {
                 -h | --help             This help screen.
                 --version               Show version information.
 
-            \(String(.italic))https://smittytone.net/word2text/index.html\(String(.normal))
+            \(String(.italic))https://smittytone.net/notepad2text/index.html\(String(.normal))
             """
 
         showHeader()
@@ -73,7 +73,7 @@ extension Notepad2Text {
 #else
         // Linux output
         // TODO Automate based on build settings
-        Stdio.report("\(String(.bold))word2text \(SWIFT_BUILD_PROCESS_VERSION) (\(SWIFT_BUILD_PROCESS_BUILD))\(String(.normal)) for Linux")
+        Stdio.report("\(String(.bold))notepad2text \(SWIFT_BUILD_PROCESS_VERSION) (\(SWIFT_BUILD_PROCESS_BUILD))\(String(.normal)) for Linux")
 #endif
         Stdio.report("Copyright © 2026, Tony Smith (@smittytone). Source code available under the MIT licence.")
     }

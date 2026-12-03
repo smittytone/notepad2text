@@ -7,7 +7,7 @@
 	<key>CFBundleIdentifier</key>
 	<string>com.bps.notepad2text</string>
 	<key>CFBundleName</key>
-	<string>word2text</string>
+	<string>notepad2text</string>
 	<key>CFBundleShortVersionString</key>
 	<string>2.0.0</string>
 	<key>CFBundleVersion</key>
