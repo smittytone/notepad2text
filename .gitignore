@@ -53,5 +53,9 @@ dkms.conf
 
 .vscode/
 .python/
-.build/*
+.build/
 Package.resolved
+.swiftpm
+
+## User settings
+xcuserdata/
