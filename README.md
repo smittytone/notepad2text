@@ -12,6 +12,8 @@ The C file is `np-rtf.c`. Maksim produced version 1.0; I wrote 1.1 and 1.2 which
 
 In late 2026, I decided to add support for reverse conversions: Markdown or plain text (I don’t used RTF) to NC100. This quickly became a migration to Swift and my ‘standard’ CLI tool foundation code. Additionally, I wanted to support the NC100’s full character set of symbols and diactriticals in the ASCII 0-31 and 127-255 blocks. Additionally, I ran the new code through a more rigorous review process, which identified an number of major bugs and edge-case issues, and these have now been resolved.
 
+![Amstrad NC100 Notepad available symbols and characters](./images/charset.webp)
+
 This is version 2.0.0. It is distributed under the terms of the MIT Licence.
  
 ## Compilation
