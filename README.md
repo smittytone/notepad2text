@@ -10,7 +10,7 @@ Being something of a code-formatting martinet, I took the opportunity to tidy up
 
 The C file is `np-rtf.c`. Maksim produced version 1.0; I wrote 1.1 and 1.2 which add plain text output and basic Markdown conversion.
 
-In late 2026, I decided to add support for reverse conversions: Markdown or plain text (I don’t used RTF) to NC100. This quickly became a migration to Swift and my ‘standard’ CLI tool foundation code. Additionally, I wanted tosupport the NC100’s full character set of symbols and diactriticals in the Ascii 0-31 and 127-255 blocks. Additionally, I ran the new code through a more rigorous review process, which identified an number of major bugs and edge-case issues, and these have now been resolved.
+In late 2026, I decided to add support for reverse conversions: Markdown or plain text (I don’t used RTF) to NC100. This quickly became a migration to Swift and my ‘standard’ CLI tool foundation code. Additionally, I wanted to support the NC100’s full character set of symbols and diactriticals in the ASCII 0-31 and 127-255 blocks. Additionally, I ran the new code through a more rigorous review process, which identified an number of major bugs and edge-case issues, and these have now been resolved.
 
 This is version 2.0.0. It is distributed under the terms of the MIT Licence.
  
@@ -22,10 +22,10 @@ This is very straightforward:
 
 ```bash
 cd /path/to/repo
-gcc -o notepad2text np-rtf.c
+gcc np-rtf.c -o notepad2text
 ```
 
-You can now copy the build to any location in your `PATH`, eg.
+You can now copy the build to any location in your `PATH`, e.g.:
 
 ```bash
 sudo mv notepad2text /usr/local/bin
@@ -63,6 +63,17 @@ Markdown conversion is necessarily limited: Protext has only one headline size, 
 
 Both types of output file use the Linux/macOS new line format.
 
+The conversion system is straightforward:
+
+| NC100 Format | Markdown |
+| --- | --- |
+| Enlarged | Level One Heading (`#`) |
+| Bold | Bold (`**...**`) |
+| Italic | Italic (`_..._`) |
+| Bold + Italic | Bold + Italic (`_**...**_`) |
+
+All other NC100 formatting codes are ignored and removed from the output. `_` is used for italic text to differentiate it when combined with bold. 
+
 ### Protext
 
 You can convert a plain-text or Markdown file to the Protext format used by the NC100: include the `--reverse` (or `-r`) flag:
@@ -71,7 +82,9 @@ You can convert a plain-text or Markdown file to the Protext format used by the 
 notepad2text story.md --reverse
 ```
 
-This will generate the file `STORY.NPD`, which can then be transferred by X modem to the NC100.
+This will generate the file `STORY.NPD`, which can then be transferred to the NC100.
+
+Conversion from Markdown uses the coding as described above.
 
 The NC100 has a 12-character limit on filenames, so you will need to correct this before transfer if your source file has a longer name. Or pass the `--compatiblename` (or `-c`) flag to have `notepad2text` do this for you.
 
@@ -84,7 +97,7 @@ By default, `notepad2text` will not overwrite an existing file. If you’re sure
 To pipe the output from `notepad2text` into another command-line program, include the `--stdout` flag:
 
 ```bash
-notepad2text --markdown --stdout file.markdown | grep '#'
+notepad2text --stdout ~/2000AD.NPD | grep Tharg
 ```
 
 ## Version Management
