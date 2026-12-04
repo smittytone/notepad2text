@@ -1,6 +1,6 @@
 ## Release Notes
 
-- 2.0.0 *Unreleased*
+- 2.0.0 *4 December 2026*
     - New version, rewritten in Swift.
     - Now supports conversion from text or Markdown to NC100 Protext.
     - Now converts the full NC100 character set to Unicode.
