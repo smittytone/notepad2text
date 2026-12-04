@@ -30,11 +30,12 @@ fi
 
 ######################
 NAME=notepad2text
+SOURCE_DIR="source"
 ######################
 SCRIPT_DIR=$(cd "$(dirname "$0")" && pwd)
 XCODEPROJ="${SCRIPT_DIR}/${NAME}.xcodeproj"
-TARGET_FILE="${SCRIPT_DIR}/${NAME}/swift_version.swift"
-TARGET_PLIST="${SCRIPT_DIR}/${NAME}/swift.plist"
+TARGET_FILE="${SCRIPT_DIR}/${SOURCE_DIR}/swift_version.swift"
+TARGET_PLIST="${SCRIPT_DIR}/${SOURCE_DIR}/swift.plist"
 CONFIGURATION="${CONFIGURATION:-${1:-Release}}"
 IN_XCODE=""
 YEAR=$(date +%Y)
